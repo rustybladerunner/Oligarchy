@@ -26,7 +26,8 @@
     "check:types": "tsc --noEmit -p tsconfig.json",
     "test:unit": "bun --bun vitest run --project unit",
     "test:integration": "bun --bun vitest run --project integration --maxWorkers 1",
-    "check:fast": "bun run check:lint && bun run check:format && bun run check:types && bun run test:unit",
+    "check:taste": "bun scripts/taste-guard.mjs",
+    "check:fast": "bun run check:lint && bun run check:format && bun run check:types && bun run test:unit && bun run check:taste",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun --no-env-file src/db/migrate.ts",
     "prepare": "effect-tsgo patch --oxlint"
