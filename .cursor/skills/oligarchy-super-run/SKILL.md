@@ -74,7 +74,7 @@ From the repo root. Cloudflare tunnel to `:55555` must already be up (`https://o
 ```bash
 export OLIGARCHY_ROOT="$PWD"
 export DBURL=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"' | tr -d "'")
-mkdir -p automation-super-run-logs/{muse,processes} /home/theprimeagen/personal/oligarchy-tmp
+mkdir -p automation-super-run-logs/{muse,processes} $HOME/personal/oligarchy-tmp
 sh .cursor/skills/oligarchy-super-run/scripts/install.sh
 . /tmp/superrun/env
 ```
@@ -95,7 +95,7 @@ Start **six** processes. `./qemu-server` and `./automation-client` require `--na
 
 ```bash
 P=automation-super-run-logs/processes
-SESS=/home/theprimeagen/personal/oligarchy-tmp
+SESS=$HOME/personal/oligarchy-tmp
 export OLIGARCHY_SESSIONS_DIR="$SESS"
 
 start_fleet() {

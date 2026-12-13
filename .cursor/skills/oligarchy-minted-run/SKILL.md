@@ -109,7 +109,7 @@ refuses without it.
 ```bash
 export OLIGARCHY_ROOT="$PWD"
 export DBURL=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"' | tr -d "'")
-mkdir -p automation-super-run-logs/{muse,processes} /home/theprimeagen/personal/oligarchy-tmp
+mkdir -p automation-super-run-logs/{muse,processes} $HOME/personal/oligarchy-tmp
 sh .cursor/skills/oligarchy-minted-run/scripts/install.sh   # also creates the four data dirs and seeds the ISO
 # into each from ~/.oligarchy/isos (SUPER_RUN_ISO_CACHE) when it is there, so no server downloads
 # 6 GB; prints `qemu-x: seeded` / `has the ISO` / `no … in …`. Minted disks are never touched.
@@ -135,7 +135,7 @@ unique on `servers`. The client reserves guests through the proxy: `SERVER_URL=h
 
 ```bash
 P=automation-super-run-logs/processes
-SESS=/home/theprimeagen/personal/oligarchy-tmp
+SESS=$HOME/personal/oligarchy-tmp
 export OLIGARCHY_SESSIONS_DIR="$SESS"
 
 start_fleet() {
